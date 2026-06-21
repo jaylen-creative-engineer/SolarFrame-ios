@@ -1,0 +1,13 @@
+# Xcode
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+.build/
+*.swiftpm/
+
+# Secrets — fill these in locally, don't commit real values
+*.xcconfig
+
+.DS_Store

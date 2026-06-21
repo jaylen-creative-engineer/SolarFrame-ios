@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>SolarFrame</string>
+
+	<!-- Location: needed to compute the sun's position for your spot. -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>SolarFrame uses your location to calculate the sun's exact position so it can recommend where to stand and point the camera.</string>
+
+	<!-- Camera: only needed if you wire up live framing/preview via DAT's camera capability. -->
+	<key>NSCameraUsageDescription</key>
+	<string>SolarFrame can use the glasses' camera feed to help frame your shot.</string>
+
+	<!-- Bluetooth: required by the Wearables Device Access Toolkit to connect to Meta AI glasses. -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>SolarFrame connects to your Meta AI glasses over Bluetooth to show sun and framing guidance on the lens display.</string>
+
+	<!-- Configure custom URL scheme for Meta AI app callbacks during pairing. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>solarframe</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- Wearables Device Access Toolkit configuration.
+	     Fill in MetaAppID / ClientToken from the Wearables Developer
+	     Center (developer.meta.com/wearables) once you've registered
+	     this app's bundle ID. TeamID comes from your Apple Developer
+	     account (Signing & Capabilities in Xcode). -->
+	<key>MWDAT</key>
+	<dict>
+		<key>AppLinkURLScheme</key>
+		<string>solarframe://</string>
+		<key>MetaAppID</key>
+		<string>$(META_APP_ID)</string>
+		<key>ClientToken</key>
+		<string>$(CLIENT_TOKEN)</string>
+		<key>TeamID</key>
+		<string>$(DEVELOPMENT_TEAM)</string>
+		<key>DAMEnabled</key>
+		<true/>
+	</dict>
+
+	<!-- External Accessory protocol for Meta Wearables -->
+	<key>UISupportedExternalAccessoryProtocols</key>
+	<array>
+		<string>com.meta.ar.wearable</string>
+	</array>
+
+	<!-- Background modes for Bluetooth and external accessories -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-peripheral</string>
+		<string>external-accessory</string>
+	</array>
+</dict>
+</plist>
